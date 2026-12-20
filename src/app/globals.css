@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gh-red: #ce1126;
+  --color-gh-gold: #fcd116;
+  --color-gh-green: #006b3f;
+  --color-ink: #1c1917;
+  --color-paper: #fdfbf6;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Shared form styles (Tailwind v4 custom utilities) */
+@utility input {
+  @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm shadow-sm outline-none transition placeholder:text-stone-400 focus:border-gh-green focus:ring-2 focus:ring-gh-green/20;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-stone-700;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-gh-green text-white hover:bg-gh-green/90;
+}
+@utility btn-secondary {
+  @apply btn border border-stone-300 bg-white text-stone-800 hover:bg-stone-50;
+}
+@utility btn-danger {
+  @apply btn bg-gh-red text-white hover:bg-gh-red/90;
+}
+@utility card {
+  @apply rounded-xl border border-stone-200 bg-white shadow-sm;
+}
+
+.kente-stripe {
+  background: linear-gradient(
+    to right,
+    var(--color-gh-red) 0 33.33%,
+    var(--color-gh-gold) 33.33% 66.66%,
+    var(--color-gh-green) 66.66% 100%
+  );
+}
