@@ -29,7 +29,7 @@ type Options = {
 
 export async function api<T>(path: string, options: Options = {}): Promise<T> {
   const { method = "GET", query = {}, body, token, timeoutMs = 10_000, cache } = options;
-  const base = process.env.API_URL;
+  const base = process.env.NEXT_PUBLIC_API_URL;
   if (!base) throw new Error("API_URL is not set. Add it to your .env file.");
 
   const url = new URL(base.replace(/\/+$/, "") + path);
